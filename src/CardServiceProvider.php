@@ -2,49 +2,46 @@
 
 namespace Coroowicaksono\ChartJsIntegration;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Nova\Events\ServingNova;
 use Laravel\Nova\Nova;
-use Illuminate\Support\Facades\Route;
 
 class CardServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->app->booted(function () {
             $this->routes();
         });
 
         Nova::serving(function (ServingNova $event) {
-            Nova::script('nova-apex-chart', __DIR__ . '/../dist/js/chart-js-integration.js');
+            Nova::mix('chart-js-integration', __DIR__.'/../dist/mix-manifest.json');
         });
     }
 
     /**
      * Register the card's routes.
-     *
-     * @return void
      */
-    protected function routes()
+    protected function routes(): void
     {
+        if ($this->app->routesAreCached()) {
+            return;
+        }
+
         Route::middleware(['nova'])
-                ->prefix('/nova-vendor/coroowicaksono/check-data')
-                ->group(__DIR__.'/../routes/api.php');
+            ->prefix('/nova-vendor/coroowicaksono/check-data')
+            ->group(__DIR__.'/../routes/api.php');
     }
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
-
+        //
     }
-
 }

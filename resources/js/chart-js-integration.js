@@ -9,7 +9,7 @@ import PieChart from './components/PieChart'
 import PolarAreaChart from './components/PolarAreaChart'
 import ScatterChart from './components/ScatterChart'
 
-Nova.booting((Vue) => {
+Nova.booting((app, store) => {
     const textColor = getComputedStyle(document.documentElement)
         .getPropertyValue('--colors-gray-400');
 
@@ -17,12 +17,11 @@ Nova.booting((Vue) => {
     Chart.register(...registerables);
     Chart.defaults.color = `rgba(${textColor}, 1)`;
 
-    Vue.component('stacked-chart', StackedChart);
-    Vue.component('bar-chart', BarChart);
-    Vue.component('stripe-chart', LineChart);
-    Vue.component('doughnut-chart', DoughnutChart);
-    Vue.component('pie-chart', PieChart);
-    Vue.component('polar-area-chart', PolarAreaChart);
-    Vue.component('scatter-chart', ScatterChart);
+    app.component('stacked-chart', StackedChart);
+    app.component('bar-chart', BarChart);
+    app.component('stripe-chart', LineChart);
+    app.component('doughnut-chart', DoughnutChart);
+    app.component('pie-chart', PieChart);
+    app.component('polar-area-chart', PolarAreaChart);
+    app.component('scatter-chart', ScatterChart);
 })
-

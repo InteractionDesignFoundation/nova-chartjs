@@ -3,15 +3,15 @@
     <div class="h-12 flex items-center px-6 mt-4">
       <h4 class="mr-3 leading-tight text-sm font-bold">{{ checkTitle }}</h4>
       <div class="flex relative ml-auto flex-shrink-0">
-        <default-button size="xs" class="mr-2" @click="fillData()" v-show="buttonRefresh">
+        <button type="button" class="btn btn-default btn-xs mr-2" @click="fillData()" v-show="buttonRefresh">
           <icon-refresh />
-        </default-button>
-        <default-button size="xs" class="mr-2" @click="reloadPage()" v-show="buttonReload">
+        </button>
+        <button type="button" class="btn btn-default btn-xs mr-2" @click="reloadPage()" v-show="buttonReload">
           <icon-refresh />
-        </default-button>
-        <default-button size="xs" class="mr-2" component="a" :href="externalLink" :target="externalLinkIn" v-show="btnExtLink">
+        </button>
+        <a class="btn btn-default btn-xs mr-2" :href="externalLink" :target="externalLinkIn" v-show="btnExtLink">
           <icon-external-link />
-        </default-button>
+        </a>
         <select-control size="xxs" @change="handleFilterChanged" :selected="advanceFilterSelected" v-show="showAdvanceFilter">
           <option v-for="filter in advanceFilter" v-bind:value="filter.value" :key="filter.key">
             {{ filter.text }}
